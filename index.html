@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFO-3171 Project 2 Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/elements.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+   <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="ctv-header">
+    <span>Command TV</span><span>Analytics Dashboard</span>
+  </header>
+  <main class="ctv-main" id="main-container">
+    <section aria-labelledby="overview-title">
+      <h4 id="overview-title">Overview</h4>
+      <div class="ctv-grid">
+        <article class="ctv-card ctv-kpi" id="kpi-1"></article>
+        <article class="ctv-card ctv-kpi" id="kpi-2"></article>
+        <article class="ctv-card ctv-kpi" id="kpi-3"></article>
+      </div>
+    </section>
+    <section aria-labelledby="charts-title">
+      <div class="ctv-section-header">
+        <h4 id="charts-title">Data Visualizations</h4>
+        <button type="button" class="ctv-filter-btn">Filter Data</button>
+      </div>
+      <div class="ctv-grid">
+        <article class="ctv-card ctv-chart" id="chart-1"></article>
+        <article class="ctv-card ctv-chart" id="chart-2"></article>
+        <article class="ctv-card ctv-chart" id="chart-3"></article>
+        <article class="ctv-card ctv-chart" id="chart-4"></article>
+        <article class="ctv-card ctv-chart" id="chart-5"></article>
+        <article class="ctv-card ctv-chart" id="chart-6"></article>
+      </div>
+    </section>
+  </main>
+  <footer class="layout-demo-footer">Command TV</footer>
+</body>
+</html>

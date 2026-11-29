@@ -1,0 +1,8 @@
+@media (max-width: 1199px) {
+  .ctv-grid { gap: 16px; }
+  .ctv-main { padding: 16px; }
+}
+@media (max-width: 767px) {
+  .ctv-kpi, .ctv-chart { grid-column: 1 / -1; }
+  .ctv-header { flex-wrap: wrap; }
+}

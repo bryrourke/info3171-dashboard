@@ -1,0 +1,16 @@
+/* Command TV – reusable layout patterns */
+.ctv-main, .ctv-main *, .ctv-header, .ctv-header * { box-sizing: border-box; }
+.ctv-main { max-width: 1440px; margin: auto; padding: 24px; background: #FEFAFB; color: #11268D; }
+.ctv-main section + section { margin-top: 24px; }
+
+/* Header */
+.ctv-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; background: #3B118D; color: #FEFAFB; }
+
+/* Chart section heading */
+.ctv-section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+/* Filter button */
+.ctv-filter-btn { padding: 8px 16px; border: none; border-radius: 8px; background: #B21665; color: #FEFAFB; cursor: pointer; font-family: "Lato", sans-serif; font-weight: 700;}
+
+/* Footer */
+.layout-demo-footer { padding: 16px 24px; background: #E1CBF6; color: #11268D; text-align: center; }

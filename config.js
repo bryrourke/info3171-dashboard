@@ -1,0 +1,1 @@
+export const API_URL = "https://info3171-dashboard-backend-bahxg0hzfdcaabd5.canadacentral-01.azurewebsites.net";

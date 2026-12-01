@@ -14,3 +14,68 @@
 
 /* Footer */
 .layout-demo-footer { padding: 16px 24px; background: #E1CBF6; color: #11268D; text-align: center; }
+
+/* Chart title */
+.ctv-chart h5, .ctv-kpi h5 { font-family: "Montserrat", sans-serif; font-weight: 600; color: #11268D; margin: 0 0 16px; }
+
+/* Responsive chart */
+.ctv-chart { min-width: 0; }
+.ctv-chart svg { display: block; width: 100%; height: auto; color: #11268D; }
+.ctv-chart svg text { font-family: "Merriweather", serif; }
+
+/* Chart controls */
+.ctv-chart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ctv-chart-note { text-align: center; color: #11268D; font-family: "Lato", sans-serif; font-size: 13px; }
+
+/* Axis labels */
+.ctv-axis-label { text-anchor: middle; fill: #11268D; font-size: 13px; }
+
+/* Form inputs */
+.ctv-chart label { font-family: "Lato", sans-serif; color: #11268D; font-size: 14px; }
+.ctv-chart select, .ctv-chart input[type="text"], .ctv-chart input[type="number"] { padding: 8px 12px; border: 1px solid #CBCBF6; border-radius: 8px; background: #FEFAFB; color: #11268D; font-family: "Lato", sans-serif; max-width: 100%; }
+.ctv-chart select:focus, .ctv-chart input:focus { outline: 2px solid #B21665; outline-offset: 2px; }
+.ctv-chart input[type="checkbox"], .ctv-chart input[type="radio"] { accent-color: #B21665; cursor: pointer; margin-right: 8px; }
+
+/* Primary button */
+.ctv-primary-btn { padding: 8px 16px; border: none; border-radius: 8px; background: #B21665; color: #FEFAFB; font-family: "Lato", sans-serif; font-weight: 700; cursor: pointer; }
+.ctv-primary-btn:hover, .ctv-filter-btn:hover { background: #3B118D; }
+
+/* Secondary button */
+.ctv-secondary-btn { padding: 8px 16px; border: 1px solid #11268D; border-radius: 8px; background: transparent; color: #11268D; font-family: "Lato", sans-serif; cursor: pointer; }
+.ctv-secondary-btn:hover { background: #CBCBF6; }
+
+/* Disabled button */
+.ctv-primary-btn:disabled, .ctv-secondary-btn:disabled, .ctv-filter-btn:disabled { background: #D9D9D9; color: #777777; border-color: #D9D9D9; cursor: not-allowed; }
+
+/* Bar chart */
+.ctv-bar { stroke: none; transition: fill 0.5s, stroke 0.5s; }
+.ctv-bar-highlight { fill: #B21665; stroke: #11268D; stroke-width: 2px; }
+
+/* Line chart legend */
+.ctv-line-legend { display: flex; justify-content: center; align-items: center; gap: 8px; color: #11268D; font-family: "Lato", sans-serif; font-size: 13px; }
+.ctv-line-legend-symbol { display: inline-block; width: 20px; height: 3px; background: #B21665; }
+
+/* Interactive legend */
+.ctv-legend .legend-item { cursor: pointer; }
+.ctv-legend .legend-item text { fill: #11268D; font-family: "Lato", sans-serif; font-size: 12px; }
+.ctv-legend .legend-item:hover text, .ctv-legend .legend-item:focus text { fill: #B21665; }
+.ctv-legend .legend-item:focus-visible { outline: 2px solid #B21665; }
+
+/* Tooltip */
+.ctv-tooltip { position: fixed; background: #FEFAFB; color: #11268D; border: 1px solid #CBCBF6; border-radius: 8px; padding: 10px 14px; font-family: "Lato", sans-serif; font-size: 13px; white-space: pre-line; box-shadow: 0 2px 8px #00000020; pointer-events: none; z-index: 1000; max-width: calc(100vw - 16px); overflow-wrap: anywhere; }
+
+/* KPI */
+#kpi-1 { background: #CBE1F6; }
+#kpi-2 { background: #CBCBF6; }
+#kpi-3 { background: #E1CBF6; }
+.ctv-kpi { color: #11268D; text-align: center; padding: 24px; overflow-wrap: anywhere; }
+.ctv-kpi-value { font-family: "Merriweather", serif; font-size: 36px; font-weight: 700; color: #11268D; }
+.ctv-kpi-description { font-family: "Lato", sans-serif; font-size: 14px; margin-top: 12px; }
+
+/* Mobile */
+@media (max-width: 767px) {
+    .ctv-chart h5, .ctv-kpi h5 { font-size: 16px; }
+    .ctv-chart select { max-width: 100%; }
+    .ctv-chart { overflow: hidden; }
+    .ctv-kpi-value { font-size: 28px; }
+}

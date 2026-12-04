@@ -21,7 +21,7 @@ export const generateDonutChart = () => {
         .text("YouTube Channels by Category");
 
     // Group data by category
-    const data = d3.rollups(
+    const allData = d3.rollups(
         top100Youtubers,
         v => v.length,
         d => d.Category
@@ -31,6 +31,18 @@ export const generateDonutChart = () => {
         value
     }))
     .sort((a, b) => b.value - a.value);
+
+    // Keep the top 6 categories and group the remaining categories
+    const data = allData.slice(0, 6);
+    const others = allData.slice(6);
+
+    if (others.length > 0) {
+        data.push({
+            category: "Others",
+            value: d3.sum(others, d => d.value),
+            details: others
+        });
+    }
 
     const total = d3.sum(data, d => d.value);
 
@@ -136,12 +148,25 @@ export const generateDonutChart = () => {
         .text("Channel Records");
 
     // Tooltip
-    tooltip.bind(slices, d =>
-        d.data.category + "\n" +
-        "Channels: " + d.data.value + "\n" +
-        "Percentage: " +
-        d3.format(".1%")(d.data.value / total)
-    );
+    tooltip.bind(slices, d => {
+
+        let message =
+            d.data.category + "\n" +
+            "Channels: " + d.data.value + "\n" +
+            "Percentage: " +
+            d3.format(".1%")(d.data.value / total);
+
+        if (d.data.details) {
+            message += "\n\n" +
+                d.data.details
+                    .map(item =>
+                        `${item.category}: ${item.value}`
+                    )
+                    .join("\n");
+        }
+
+        return message;
+    });
 
     // Highlight selected category
     const highlight = (selectedCategory) => {
@@ -182,8 +207,8 @@ export const generateDonutChart = () => {
         color,
         {
             x: 350,
-            y: 20,
-            spacing: 22,
+            y: 65,
+            spacing: 32,
             onHover: highlight,
             onLeave: highlight,
             onClick: highlight
@@ -193,5 +218,8 @@ export const generateDonutChart = () => {
     // Chart note
     container.append("div")
         .attr("class", "ctv-chart-note")
-        .text("Click a category to highlight or reset.");
+        .text(
+            "Top 6 categories and remaining categories grouped as Others. " +
+            "Click a category to highlight or reset."
+        );
 };
